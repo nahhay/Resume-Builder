@@ -1,0 +1,46 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  html,
+  body,
+  main,
+  body:not(.view) #preview,
+  #preview,
+  #viewport,
+  #sheets,
+  .holder {
+    display: block !important;
+    position: static !important;
+    visibility: visible !important;
+    background: white !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+  .top,
+  .tabs,
+  #editor,
+  .toolbar,
+  #warning,
+  #mobileWarning,
+  dialog,
+  #toast,
+  body.blocked main {
+    display: none !important;
+  }
+  .sheet {
+    box-shadow: none;
+    transform: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .holder:not(:last-child) {
+    break-after: page;
+  }
+}

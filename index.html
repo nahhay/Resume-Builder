@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'"
+    />
+    <title>Resume Builder</title>
+    <link rel="icon" href="assets/icons/logo.svg" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/editor.css" />
+    <link rel="stylesheet" href="css/resume.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/print.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1><img src="assets/icons/logo.svg" alt="" />Resume Builder</h1>
+      <nav aria-label="Arquivo">
+        <button data-action="example" data-icon="file-text">
+          Carregar exemplo
+        </button>
+        <button data-action="import" data-icon="upload">Importar dados</button>
+        <button data-action="save" data-icon="save">Salvar dados</button>
+        <div class="more">
+          <button
+            id="more"
+            data-icon="ellipsis"
+            aria-label="Mais opções"
+            aria-expanded="false"
+            aria-controls="options"
+          ></button>
+          <div id="options" hidden>
+            <button data-action="example" data-icon="file-text">
+              Carregar exemplo
+            </button>
+            <button data-action="import" data-icon="upload">
+              Importar dados
+            </button>
+            <button data-action="save" data-icon="save">Salvar dados</button>
+            <button data-action="clear" class="danger" data-icon="trash-2">
+              Limpar currículo
+            </button>
+          </div>
+        </div>
+        <button class="primary" id="export" data-icon="download">
+          Exportar PDF
+        </button>
+        <input type="file" id="file" hidden accept=".json,application/json" />
+      </nav>
+    </header>
+    <div class="tabs">
+      <button id="editTab" data-icon="pencil-line" aria-pressed="true">
+        Editar</button
+      ><button id="viewTab" data-icon="eye" aria-pressed="false">
+        Visualizar
+      </button>
+    </div>
+    <p hidden id="mobileWarning" role="alert">
+      O currículo ultrapassa duas páginas. Veja os detalhes em Visualizar.
+    </p>
+    <main>
+      <section id="editor" aria-label="Editor de currículo">
+        <div class="editor-title">
+          <h2>Meu currículo</h2>
+          <button
+            id="organize"
+            title="Reordenar, ocultar ou exibir seções"
+            data-icon="arrow-down-up"
+            aria-pressed="false"
+          >
+            Organizar
+          </button>
+        </div>
+        <div id="sections"></div>
+        <button class="add" id="custom" data-icon="plus">
+          Adicionar seção personalizada
+        </button>
+      </section>
+      <section id="preview" aria-label="Pré-visualização">
+        <div class="toolbar">
+          <div class="pages">
+            <button
+              data-icon="chevron-left"
+              id="prev"
+              aria-label="Página anterior"
+            ></button>
+            <span id="pageCount"></span>
+            <button
+              data-icon="chevron-right"
+              id="next"
+              aria-label="Próxima página"
+            ></button>
+            <div class="usage" title="Espaço utilizado na página atual">
+              <meter
+                id="usage"
+                min="0"
+                max="100"
+                aria-label="Ocupação da página"
+              ></meter
+              ><span id="percent"></span>
+            </div>
+          </div>
+          <div class="zoom">
+            <button
+              data-icon="minus"
+              id="minus"
+              aria-label="Diminuir zoom"
+            ></button>
+            <button id="scale" title="Restaurar zoom de 100%"></button>
+            <button
+              data-icon="plus"
+              id="plus"
+              aria-label="Aumentar zoom"
+            ></button>
+            <button
+              data-icon="scan-line"
+              id="fit"
+              aria-label="Ajustar à largura"
+            ></button>
+            <button
+              data-icon="maximize"
+              id="expand"
+              aria-label="Ampliar pré-visualização"
+            ></button>
+          </div>
+        </div>
+        <p id="warning" role="alert" hidden></p>
+        <div id="viewport" tabindex="0" aria-label="Páginas do currículo">
+          <div id="sheets"></div>
+        </div>
+      </section>
+    </main>
+    <dialog aria-labelledby="question" aria-describedby="detail">
+      <h2 id="question"></h2>
+      <p id="detail"></p>
+      <form method="dialog">
+        <button value="cancel" autofocus>Cancelar</button
+        ><button value="yes" class="primary" id="accept"></button>
+      </form>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+    <noscript>Ative o JavaScript para editar seu currículo.</noscript>
+  </body>
+</html>

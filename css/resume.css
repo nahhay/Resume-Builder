@@ -1,0 +1,153 @@
+@font-face {
+  font-family: Poppins;
+  src: url(../assets/fonts/poppins-latin-400-normal.woff2) format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: Poppins;
+  src: url(../assets/fonts/poppins-latin-700-normal.woff2) format("woff2");
+  font-weight: 700;
+}
+.sheet {
+  --section: 9mm;
+  --job: 7mm;
+  --project: 4mm;
+  --study: 3mm;
+  --skill: 15pt;
+  width: 210mm;
+  height: 297mm;
+  padding: 15mm 21mm 18mm;
+  background: white;
+  color: black;
+  font:
+    400 9pt/12pt Poppins,
+    sans-serif;
+  overflow-wrap: anywhere;
+  text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  box-shadow:
+    0 1px 4px #203d6212,
+    0 5px 20px #27374c0c,
+    0 0 0 1px #203d620c;
+  transform-origin: top left;
+}
+.sheet[data-tight="1"] {
+  --section: 7mm;
+  --job: 5mm;
+  --project: 3mm;
+  --study: 2mm;
+  --skill: 14pt;
+}
+.sheet[data-tight="2"] {
+  --section: 5mm;
+  --job: 4mm;
+  --project: 2mm;
+  --study: 2mm;
+  --skill: 13pt;
+}
+.content {
+  height: 100%;
+  display: flow-root;
+}
+.sheet :is(h1, h2, p) {
+  margin: 0;
+}
+.sheet :is(h1, h2, strong) {
+  color: #0f294b;
+  font-weight: 700;
+}
+.sheet :is(h1, h2, .role) {
+  text-transform: uppercase;
+}
+.sheet h1 {
+  font-size: 16pt;
+  line-height: 21pt;
+  text-align: center;
+}
+.sheet .role,
+.sheet .contacts {
+  font-size: 10pt;
+  line-height: 13.5pt;
+  text-align: center;
+}
+.sheet * + .role {
+  margin-top: 8pt;
+}
+.sheet :not(.contacts) + .contacts {
+  margin-top: 8pt;
+}
+.sheet a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 1pt;
+}
+.contacts :is([href^="tel:"], [href^="mailto:"]) {
+  text-decoration: none;
+}
+.sheet h2 {
+  font-size: 12pt;
+  line-height: 16pt;
+  padding-bottom: 3pt;
+  border-bottom: 0.75pt solid #737373;
+  margin-bottom: 3pt;
+}
+.sheet .prose {
+  text-align: justify;
+}
+.sheet .skill {
+  line-height: var(--skill);
+}
+.sheet p {
+  white-space: pre-line;
+}
+.entry-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3mm;
+  align-items: baseline;
+  font-size: 11pt;
+  line-height: 14pt;
+  margin-bottom: 3pt;
+}
+.dates {
+  font-size: 8pt;
+  line-height: 12pt;
+  text-align: right;
+  max-width: 56mm;
+}
+.academic,
+.academic .dates {
+  font-size: 9pt;
+  line-height: 12pt;
+  margin-bottom: 0;
+}
+.course {
+  display: block;
+  color: black;
+  font-weight: 400;
+}
+.bullet {
+  padding-left: 15pt;
+}
+.bullet::before {
+  content: "•";
+  display: inline-block;
+  width: 15pt;
+  text-align: center;
+  margin-left: -15pt;
+}
+.continued::before {
+  content: none;
+}
+.content > :not(:first-child).section {
+  padding-top: var(--section);
+}
+.content > :not(:first-child).job {
+  padding-top: var(--job);
+}
+.content > :not(:first-child).project {
+  padding-top: var(--project);
+}
+.content > :not(:first-child).study {
+  padding-top: var(--study);
+}

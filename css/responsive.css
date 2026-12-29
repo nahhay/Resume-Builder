@@ -1,0 +1,181 @@
+#mobileWarning {
+  display: none;
+}
+@media (max-width: 1080px) {
+  .top nav {
+    gap: 0;
+  }
+  .top nav > button {
+    padding: 0 9px;
+  }
+  .toolbar {
+    padding: 16px 24px;
+  }
+  #sheets {
+    padding-inline: 24px;
+  }
+  .usage {
+    padding-left: 10px;
+  }
+}
+@media (max-width: 960px) {
+  .top nav > [data-action] {
+    display: none;
+  }
+  #options button:not(.danger) {
+    display: flex;
+  }
+  .usage {
+    display: none;
+  }
+}
+@media (max-width: 820px) {
+  .top {
+    height: 60px;
+    padding: 0 16px;
+  }
+  .top h1 {
+    font-size: 17px;
+    gap: 7px;
+  }
+  .top img {
+    width: 24px;
+  }
+  .top .primary {
+    padding: 0 11px;
+    gap: 6px;
+    min-height: 36px;
+    margin-left: 4px;
+    font-size: 12px;
+  }
+  .top .primary svg {
+    width: 16px;
+  }
+  main {
+    display: flex;
+  }
+  .tabs {
+    display: flex !important;
+    padding: 4px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs button {
+    flex: 1;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .tabs [aria-pressed="true"] {
+    background: #eaf1fb;
+    color: var(--navy);
+  }
+  body:not(.view) #mobileWarning:not([hidden]) {
+    display: block;
+    color: #823e0b;
+    background: #fff5e7;
+    font-size: 12px;
+    padding: 8px 16px;
+  }
+  #editor,
+  #preview {
+    width: 100%;
+    border: 0;
+  }
+  #editor {
+    padding: 0 max(18px, (100vw - 600px)/2) 32px;
+  }
+  body:not(.view) #preview {
+    position: absolute;
+    visibility: hidden;
+    inset: 110px 0 0;
+    pointer-events: none;
+  }
+  .view #editor,
+  #expand {
+    display: none;
+  }
+  .fields {
+    gap: 14px 12px;
+  }
+  .editor-title {
+    height: 64px;
+  }
+  .editor-title h2 {
+    font-size: 20px;
+  }
+  .section-name {
+    font-size: 14px;
+    gap: 9px;
+    min-height: 60px;
+  }
+  .toggle {
+    opacity: 1;
+  }
+  .toolbar {
+    padding: 12px;
+  }
+  #sheets {
+    padding-inline: 12px;
+  }
+  .pages,
+  .zoom {
+    gap: 2px;
+  }
+  .usage {
+    display: flex;
+    font-size: 11px;
+    margin-left: 6px;
+  }
+  meter {
+    width: 30px;
+  }
+  .toolbar {
+    font-size: 12px;
+  }
+  #scale {
+    width: 38px;
+  }
+  input:not([type="checkbox"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+@media (max-width: 520px) {
+  .field:has(input[type="email"]),
+  .field:has(input[type="tel"]),
+  .field:has(input[type="url"]),
+  .field:has(input[type="month"]) {
+    grid-column: 1/-1;
+  }
+  .usage meter {
+    display: none;
+  }
+}
+@media (max-width: 375px) {
+  .top {
+    padding: 0 9px;
+  }
+  .top h1 {
+    font-size: 15px;
+  }
+  .top .primary svg,
+  .usage {
+    display: none;
+  }
+  .toolbar {
+    padding: 10px 6px;
+  }
+  .field {
+    grid-column: 1/-1;
+  }
+}
+@media (hover: none) {
+  .toggle {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
